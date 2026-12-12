@@ -39,9 +39,8 @@ I created a Windows 10 virtual machine in Azure named <code>osticket-vm</code> w
 
 <h3>2. Enable IIS with CGI</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Enabling IIS with CGI"/>
+<img src="images/02-iis-cgi.png" height="80%" width="80%" alt="Windows Features with CGI enabled under IIS"/>
 </p>
-<!-- SCREENSHOT TO ADD: Windows Features window with World Wide Web Services > Application Development Features > CGI checked -->
 <p>
 osTicket is a web application, so the VM needs a web server. I turned on Internet Information Services (IIS) in Windows Features and checked <b>CGI</b> under World Wide Web Services → Application Development Features, which lets IIS run PHP.
 </p>
@@ -49,9 +48,8 @@ osTicket is a web application, so the VM needs a web server. I turned on Interne
 
 <h3>3. Install PHP, its IIS tools and MySQL</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Installing PHP and MySQL"/>
+<img src="images/03-php-folder.png" height="80%" width="80%" alt="The C:\PHP folder with PHP 7.3.8"/>
 </p>
-<!-- SCREENSHOT TO ADD: the C:\PHP folder, or the MySQL configuration wizard -->
 <p>
 From the installation files I installed PHP Manager for IIS and the URL Rewrite Module, created the folder <code>C:\PHP</code> and unzipped PHP 7.3.8 into it, then installed the Visual C++ Redistributable. Next I installed MySQL 5.5.62 with a typical setup and the standard configuration. MySQL is the database that stores all of osTicket's tickets and settings.
 </p>
@@ -59,9 +57,8 @@ From the installation files I installed PHP Manager for IIS and the URL Rewrite 
 
 <h3>4. Register PHP in IIS</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Registering PHP in IIS"/>
+<img src="images/04-php-manager.png" height="80%" width="80%" alt="PHP Manager in IIS showing php-cgi.exe registered"/>
 </p>
-<!-- SCREENSHOT TO ADD: PHP Manager in IIS showing C:\PHP\php-cgi.exe registered -->
 <p>
 I opened IIS as an administrator and used PHP Manager to register PHP by pointing it to <code>C:\PHP\php-cgi.exe</code>, then stopped and started the server so the change took effect.
 </p>
@@ -69,9 +66,9 @@ I opened IIS as an administrator and used PHP Manager to register PHP by pointin
 
 <h3>5. Install osTicket and enable the required extensions</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="osTicket installer and PHP extensions"/>
+<img src="images/05-osticket-folder.png" height="80%" width="80%" alt="osTicket folder inside wwwroot"/>
+<img src="images/05-php-extensions.png" height="80%" width="80%" alt="Enabled PHP extensions including imap, intl and opcache"/>
 </p>
-<!-- SCREENSHOT TO ADD: the osTicket installer page in the browser showing the extensions -->
 <p>
 I unzipped osTicket v1.15.8, copied its <code>upload</code> folder into <code>C:\inetpub\wwwroot</code> and renamed it to <code>osTicket</code> (exactly, with no spaces). After restarting IIS, I browsed to the site, which showed that some PHP extensions were missing. In PHP Manager I enabled <code>php_imap.dll</code>, <code>php_intl.dll</code> and <code>php_opcache.dll</code>, then refreshed the page to confirm the change.
 </p>
