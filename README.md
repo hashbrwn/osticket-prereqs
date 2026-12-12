@@ -76,9 +76,9 @@ I unzipped osTicket v1.15.8, copied its <code>upload</code> folder into <code>C:
 
 <h3>6. Prepare the configuration file</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="ost-config.php permissions"/>
+<img src="images/06-include-folder.png" height="80%" width="80%" alt="ost-config.php in the osTicket include folder"/>
+<img src="images/06-config-permissions.png" height="80%" width="80%" alt="ost-config.php Security tab with Everyone set to Full control"/>
 </p>
-<!-- SCREENSHOT TO ADD: the Security/Permissions window for ost-config.php -->
 <p>
 I renamed <code>ost-sampleconfig.php</code> to <code>ost-config.php</code> in the <code>include</code> folder. During installation osTicket needs to write to this file, so I temporarily disabled inheritance and gave Everyone full control of it.
 </p>
@@ -86,9 +86,8 @@ I renamed <code>ost-sampleconfig.php</code> to <code>ost-config.php</code> in th
 
 <h3>7. Create the database and finish the installer</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="osTicket installed successfully"/>
+<img src="images/07-support-center.png" height="80%" width="80%" alt="The osTicket Support Center page running on localhost"/>
 </p>
-<!-- SCREENSHOT TO ADD: the "Congratulations" page after osTicket finished installing -->
 <p>
 I installed HeidiSQL, connected to MySQL and created a database called <code>osTicket</code>. Back in the browser, I named the help desk, set the default email, entered the database details and clicked <b>Install Now</b>. osTicket installed successfully. The agent login page is at <code>http://localhost/osTicket/scp/login.php</code> and the end-user portal is at <code>http://localhost/osTicket/</code>.
 </p>
@@ -100,6 +99,6 @@ I installed HeidiSQL, connected to MySQL and created a database called <code>osT
 </p>
 <!-- SCREENSHOT TO ADD: ost-config.php permissions set to Read only -->
 <p>
-To lock things down, I deleted the <code>C:\inetpub\wwwroot\osTicket\setup</code> folder and set <code>ost-config.php</code> back to <b>Read</b> only, so nobody can rerun the installer or change the configuration.
+The last step is to lock things down: delete the <code>C:\inetpub\wwwroot\osTicket\setup</code> folder and set <code>ost-config.php</code> back to <b>Read</b> only, so nobody can rerun the installer or change the configuration.
 </p>
 <br />
