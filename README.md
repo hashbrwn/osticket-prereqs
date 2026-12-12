@@ -95,10 +95,9 @@ I installed HeidiSQL, connected to MySQL and created a database called <code>osT
 
 <h3>8. Clean up for security</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Clean up"/>
+<img src="images/08-config-readonly.png" height="80%" width="80%" alt="ost-config.php Security tab with Everyone set to Read only"/>
 </p>
-<!-- SCREENSHOT TO ADD: ost-config.php permissions set to Read only -->
 <p>
-The last step is to lock things down: delete the <code>C:\inetpub\wwwroot\osTicket\setup</code> folder and set <code>ost-config.php</code> back to <b>Read</b> only, so nobody can rerun the installer or change the configuration.
+To lock things down, I deleted the <code>C:\inetpub\wwwroot\osTicket\setup</code> folder and set <code>ost-config.php</code> back to <b>Read</b> only, so nobody can rerun the installer or change the configuration.
 </p>
 <br />
