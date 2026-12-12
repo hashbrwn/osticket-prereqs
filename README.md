@@ -13,11 +13,11 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 
 <h2>Operating Systems Used </h2>
 
-- Windows 10 (21H2)
+- Windows 11 Pro
 
 <h2>List of Prerequisites</h2>
 
-- Azure Virtual Machine (Windows 10, 4 vCPUs)
+- Azure Virtual Machine (Windows 11 Pro, Standard D2s v3)
 - IIS with CGI enabled
 - PHP Manager for IIS and the IIS URL Rewrite Module
 - PHP 7.3.8 and the Visual C++ Redistributable (x86)
@@ -29,11 +29,10 @@ This tutorial outlines the prerequisites and installation of the open-source hel
 
 <h3>1. Create the virtual machine and connect with Remote Desktop</h3>
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Azure virtual machine"/>
+<img src="images/01-azure-vm.png" height="80%" width="80%" alt="osticket-vm running in the Azure Portal"/>
 </p>
-<!-- SCREENSHOT TO ADD: the osticket-vm overview page in the Azure Portal -->
 <p>
-I created a Windows 10 virtual machine in Azure named <code>osticket-vm</code> with 4 vCPUs, then logged into it with Remote Desktop. Inside the VM, I downloaded the osTicket installation files and unzipped them to the desktop.
+I created a Windows 11 Pro virtual machine in Azure named <code>osticket-vm</code> (size Standard D2s v3), then logged into it with Remote Desktop. Inside the VM, I downloaded the osTicket installation files and unzipped them to the desktop.
 </p>
 <br />
 
